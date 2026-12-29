@@ -4,7 +4,7 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Lord of Mysteries</title>
-    <link rel="icon" type="image/png"  href="./images/meta/favicon.png"/>
+    <link rel="icon" type="image/png" href="./images/meta/favicon.png"/>
     <meta name="description" content="The best Lord of Mysteries website you have ever seen. Contact me for takedown requests."/>
     <link rel="canonical" href="https://lottm.pages.dev/"/>
     <meta property="og:type" content="website"/>
@@ -25,9 +25,162 @@
     <meta name="twitter:creator" content="@bastiiion"/>
     <meta name="apple-mobile-web-app-title" content="Lord of Mysteries"/>
     <meta name="application-name" content="LOTM"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Montserrat:wght@500;600;700&family=Sometype+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css"/>
     <script src="app.js" defer></script>
 </head>
 <body>
+    <!-- Start animation: auto-rotating 3D thumbnail wheel ending on images/hero/12.jpeg -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="mwg-preview" id="mwgPreview">
+            <img class="active" src="./images/hero/2a889c40d9e1f34e819613152759f450.jpg" alt=""/>
+            <img src="./images/fors/fors.jpg" alt=""/>
+            <img src="./images/amon/AMON%202.jpg" alt=""/>
+            <img src="./images/hero/8exprn3dbzrg1.png" alt=""/>
+            <img src="./images/hero/0jo5j9hl0uth1.jpeg" alt=""/>
+            <img src="./images/hero/12.jpeg" alt=""/>
+        </div>
+        <div class="mwg-wheel" id="mwgWheel">
+            <div class="mwg-ring" id="mwgRing">
+                <div class="mwg-media active"><img src="./images/hero/2a889c40d9e1f34e819613152759f450.jpg" alt=""/></div>
+                <div class="mwg-media"><img src="./images/fors/fors.jpg" alt=""/></div>
+                <div class="mwg-media"><img src="./images/amon/AMON%202.jpg" alt=""/></div>
+                <div class="mwg-media"><img src="./images/hero/8exprn3dbzrg1.png" alt=""/></div>
+                <div class="mwg-media"><img src="./images/hero/0jo5j9hl0uth1.jpeg" alt=""/></div>
+                <div class="mwg-media"><img src="./images/hero/12.jpeg" alt=""/></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scrollable sticky video hero -->
+    <div class="scroll-track">
+        <main class="sticky-hero">
+            <video id="bgVideoA" class="bg-video under" src="./images/hero/hero-video.mp4" autoplay muted playsinline preload="auto"></video>
+            <video id="bgVideoB" class="bg-video" src="./images/hero/hero-video.mp4" muted playsinline preload="auto"></video>
+            <div class="scrim"></div>
+
+            <!-- Locked bottom THEFOOL wordmark -->
+            <div class="wordmark-wrap" aria-label="THE FOOL">
+                <span class="wm-letter">T</span>
+                <span class="wm-letter">H</span>
+                <span class="wm-letter">E</span>
+                <span class="wm-letter">F</span>
+
+                <svg class="wm-glyph-loop" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path
+                        d="M95 36C80 14 40 16 24 44C10 68 18 100 44 106C70 112 96 86 96 62C96 42 74 36 58 46C42 56 38 78 52 88"
+                        stroke="rgba(235, 233, 228, 0.88)"
+                        stroke-width="11"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <svg class="wm-glyph-pixel" viewBox="0 0 120 120" fill="rgba(235, 233, 228, 0.88)" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30 8H90V22H106V38H116V82H106V98H90V112H30V98H14V82H4V38H14V22H30V8ZM38 30V90H82V30H38Z"/>
+                </svg>
+
+                <span class="wm-letter">L</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- Top-center lamalama bar & expandable menu -->
+    <div class="top-bar-wrap" id="topBarWrap">
+        <header class="top-bar">
+            <a href="#" class="bar-logo" aria-label="Lord of Mysteries">
+                <img src="./images/meta/favicon.png" alt=""/>
+            </a>
+            <span class="bar-title" id="barTitle">LORD OF MYSTERIES</span>
+            <button class="bar-hamburger" id="barHamburger" type="button" aria-label="Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <nav class="bar-menu-panel" id="barMenuPanel" aria-label="Primary Navigation">
+            <a href="#story" class="bar-menu-link"><span id="navStory">Story: The Tarot Club</span></a>
+            <a href="#pathways" class="bar-menu-link"><span id="navPathways">Pathways</span><span class="menu-plus">+</span></a>
+            <a href="#characters" class="bar-menu-link"><span id="navCharacters">Characters</span></a>
+            <div class="bar-menu-footer">
+                <button class="bar-menu-cta" id="navAuthor" type="button">Author</button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Right-side stacked widgets -->
+    <aside class="side-stack">
+        <!-- Language dropdown (EN / FR / JP) -->
+        <div class="lang-box" id="langBox">
+            <button class="lang-trigger" id="langTrigger" type="button" aria-expanded="false">
+                <span id="langCode">EN</span>
+                <span class="lang-arrow">▾</span>
+            </button>
+            <div class="lang-menu" id="langMenu">
+                <button class="lang-option active" data-lang="en" type="button"><span>EN</span><span>English</span></button>
+                <button class="lang-option" data-lang="fr" type="button"><span>FR</span><span>Français</span></button>
+                <button class="lang-option" data-lang="jp" type="button"><span>JP</span><span>日本語</span></button>
+            </div>
+        </div>
+
+        <!-- Card 1: Fav Character (Fors Wall) -->
+        <div class="acc-card revealed" id="cardChar">
+            <button class="acc-header" type="button">
+                <span id="labelChar">FAV CHARACTER</span>
+                <span class="acc-toggle">( + )</span>
+            </button>
+            <div class="acc-body">
+                <div class="acc-inner">
+                    <div class="flash-frame" id="flashChar" title="Click for next image">
+                        <a href="./characters/fors.html">
+                        <img class="active" src="./images/fors/fors.jpg" alt="Fors Wall"/>
+                        <img src="./images/fors/Fors%20wall.jpg" alt="Fors Wall"/>
+                        <img src="./images/fors/Fors%20Wall%202.jpg" alt="Fors Wall"/>
+                        <img src="./images/fors/Fors%20Wall%20%26%20Gehrman%20Sparrow.jpg" alt="Fors Wall"/>
+                        <img src="./images/fors/6tdspi8myssb1.jpg" alt="Fors Wall"/>
+                        </a>    
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Fav Antagonist (Amon) -->
+        <div class="acc-card" id="cardAntag">
+            <button class="acc-header" type="button">
+                <span id="labelAntag">FAV ANTAGONIST</span>
+                <span class="acc-toggle">( + )</span>
+            </button>
+            <div class="acc-body">
+                <div class="acc-inner">
+                    <div class="flash-frame" id="flashAntag" title="Click for next image">
+                        <a href="./characters/amon.html">
+                        <img class="active" src="./images/amon/AMON%202.jpg" alt="Amon"/>
+                        <img src="./images/amon/Amon%20Lotm.jpg" alt="Amon"/>
+                        <img src="./images/amon/Amon%20__%20Lord%20of%20the%20mysteries.jpg" alt="Amon"/>
+                        <img src="./images/amon/Amon%20the%20Blasphmer%202.jpg" alt="Amon"/>
+                        <img src="./images/amon/amon%203.jpg" alt="Amon"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Why I Love It -->
+        <div class="acc-card" id="cardWhy">
+            <button class="acc-header" type="button">
+                <span id="labelWhy">WHY I LOVE IT</span>
+                <span class="acc-toggle">( + )</span>
+            </button>
+            <div class="acc-body">
+                <div class="acc-inner">
+                    <p class="why-text" id="whyText">
+                        Lord of Mysteries is the pinnacle of fiction. No amount of words a mere enthusiast like me could ever be able to phantom the complexity of Lord of Mysteries. Cuttlefish has made the best isekai of all time and has made me love China, I make this site to glaze it as much as possible because thats what it deserves.Praise the fool
+                    </p>
+                </div>
+            </div>
+        </div>
+    </aside>
 </body>
 </html>
