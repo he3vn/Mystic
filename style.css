@@ -844,8 +844,25 @@ html, body {
     color: inherit;
 }
 
+/* Keep the hotspot active while the pointer travels from the marker to its
+   expanded card. Without this bridge, the 10px visual gap causes :hover to
+   disappear before the card can be reached. */
+.tarot-club-section .hotspot::after {
+    content: "";
+    position: absolute;
+    top: -18px;
+    bottom: -18px;
+    left: 100%;
+    width: 14px;
+}
+
 .tarot-club-section .hotspot.left-expand {
     flex-direction: row-reverse;
+}
+
+.tarot-club-section .hotspot.left-expand::after {
+    left: auto;
+    right: 100%;
 }
 
 .tarot-club-section .square {
@@ -885,31 +902,74 @@ html, body {
 }
 
 .tarot-club-section .name-label {
-    max-width: 0;
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 10px);
+    transform: translate3d(-10px, -50%, 0) scale(0.96);
     opacity: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    height: 22px;
-    line-height: 20px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 230px;
     background: #ffffff;
-    color: #000000;
+    color: #111111;
     font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0;
-    border: 1px solid transparent;
-    border-left: none;
+    padding: 8px;
+    border: 1px solid #111111;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     transition:
-        max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.24s ease,
-        padding 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
 }
 
 .tarot-club-section .hotspot.left-expand .name-label {
-    border-left: 1px solid transparent;
-    border-right: none;
+    left: auto;
+    right: calc(100% + 10px);
+    transform: translate3d(10px, -50%, 0) scale(0.96);
+}
+
+.tarot-club-section .tarot-pop-thumb {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #e9e9e9;
+    border: 1px dashed #bbbbbb;
+    overflow: hidden;
+    display: block;
+}
+
+.tarot-club-section .tarot-pop-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tarot-club-section .tarot-pop-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.tarot-club-section .tarot-pop-text strong {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tarot-club-section .tarot-pop-text small {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #555555;
+    white-space: normal;
 }
 
 .tarot-club-section .hotspot:hover {
@@ -925,10 +985,9 @@ html, body {
 }
 
 .tarot-club-section .hotspot:hover .name-label {
-    max-width: 220px;
     opacity: 1;
-    padding: 0 11px;
-    border-color: #000000;
+    pointer-events: auto;
+    transform: translate3d(0, -50%, 0) scale(1);
 }
 
 .tarot-altar:has(.hotspot:hover) .hotspot:not(:hover) {
@@ -1178,6 +1237,91 @@ html, body {
         padding: 0 14px;
         font-size: 12.5px;
     }
+}
+
+/* Section 02: Story Horizontal Timeline */
+.story-timeline-section {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Montserrat', sans-serif;
+    padding: 56px 0 72px;
+    overflow: hidden;
+}
+
+.story-header {
+    padding: 0 clamp(24px, 5vw, 64px);
+    margin-bottom: 36px;
+}
+
+.story-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin: 0;
+    color: #111111;
+}
+
+.story-horizontal-track {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 72px;
+    width: max-content;
+    padding: 0 clamp(24px, 5vw, 64px);
+    will-change: transform;
+}
+
+.filament-svg {
+    position: absolute;
+    left: 0;
+    top: 120px;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.timeline-media {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 240px;
+}
+
+.timeline-media img {
+    max-height: 240px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+}
+
+.timeline-content h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #111111;
+}
+
+.timeline-content p {
+    margin: 0;
+    color: #444444;
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
 /* Section 04: Pathways 3D Parallax Gallery (mwg_effect130) */

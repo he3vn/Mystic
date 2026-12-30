@@ -340,6 +340,26 @@ window.addEventListener('scroll', updateLoopsiiScroll, { passive: true });
 window.addEventListener('resize', updateLoopsiiScroll, { passive: true });
 updateLoopsiiScroll();
 
+// Section 02: Story Horizontal Timeline with GSAP ScrollTrigger
+const storySection = document.getElementById('story');
+const storyTrack = document.getElementById('storyTrack');
+
+if (storySection && storyTrack && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.to(storyTrack, {
+        x: () => -(storyTrack.scrollWidth - window.innerWidth + 64),
+        ease: 'none',
+        scrollTrigger: {
+            trigger: storySection,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            end: () => `+=${Math.max(0, storyTrack.scrollWidth - window.innerWidth)}`
+        }
+    });
+}
+
 // Section 04: Pathways 3D Parallax Gallery (mwg_effect130) using GSAP ScrollTrigger
 const mwgGallery = document.querySelector('.mwg_effect130');
 const mwgItems = mwgGallery ? Array.from(mwgGallery.querySelectorAll('.item')) : [];
