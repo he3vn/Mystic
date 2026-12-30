@@ -29,6 +29,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Montserrat:wght@500;600;700&family=Sometype+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="app.js" defer></script>
 </head>
 <body>
@@ -182,5 +184,284 @@
             </div>
         </div>
     </aside>
+
+    <!-- Section 02 -->
+    <div class="story-track" id="story">
+        <section class="adhoc-section"></section>
+    </div>
+
+    <!-- Section 03A: Loopsii-style scroll-scrubbed slide-in, split & transition into Tarot Club -->
+    <section class="loopsii-track" id="tarot-intro">
+        <div class="loopsii-sticky" id="loopsiiSticky">
+            <div class="loopsii-exit-bg" id="loopsiiExitBg" aria-hidden="true"></div>
+
+            <div class="loopsii-card" id="loopsiiCard">
+                <img
+                    class="loopsii-bg-photo"
+                    src="./images/hero/2a889c40d9e1f34e819613152759f450.jpg"
+                    alt=""
+                    aria-hidden="true"
+                />
+                <div class="loopsii-bg-vignette" aria-hidden="true"></div>
+
+                <div class="loopsii-title-wrapper" id="loopsiiWrapper">
+                    <div class="loopsii-reticle" id="loopsiiReticle" aria-hidden="true">
+                        <span class="reticle-line top"></span>
+                        <span class="reticle-line bottom"></span>
+                        <span class="reticle-line left"></span>
+                        <span class="reticle-line right"></span>
+                        <span class="reticle-dot tl"></span>
+                        <span class="reticle-dot tr"></span>
+                        <span class="reticle-dot bl"></span>
+                        <span class="reticle-dot br"></span>
+                    </div>
+
+                    <h2 class="loopsii-h2 loopsii-left" id="loopsiiLeft">
+                        Secret gatherings<br/>held in silence
+                    </h2>
+
+                    <div class="loopsii-center">
+                        <div class="loopsii-parens" id="loopsiiParens">
+                            <span class="loopsii-paren loopsii-paren-l">(</span>
+                            <span class="loopsii-paren loopsii-paren-r">)</span>
+                        </div>
+
+                        <div class="loopsii-tags" id="loopsiiPills">
+                            <a href="#" class="loopsii-pill">The Fool · Klein</a>
+                            <a href="#" class="loopsii-pill">Justice · Audrey</a>
+                            <a href="#" class="loopsii-pill">The Hanged Man · Alger</a>
+                            <a href="#" class="loopsii-pill">The Sun · Derrick</a>
+                            <a href="#" class="loopsii-pill">The Magician · Fors</a>
+                            <a href="#" class="loopsii-pill">The Moon · Emlyn</a>
+                            <a href="#" class="loopsii-pill">The Hermit · Cattleya</a>
+                            <a href="#" class="loopsii-pill">The Star · Leonard</a>
+                            <a href="#" class="loopsii-pill">Judgement · Xio</a>
+                            <a href="#" class="loopsii-pill">The World</a>
+                        </div>
+                    </div>
+
+                    <h2 class="loopsii-h2 loopsii-right" id="loopsiiRight">
+                        above the gray<br/>fog of history
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03B: The Tarot Club (vertical altar) -->
+    <section class="tarot-club-section" id="tarot-club">
+        <span class="tarot-side-title">The Tarot</span>
+        <div class="tarot-altar">
+            <img src="./images/hero/0jo5j9hl0uth1.jpeg" alt="The Tarot Club"/>
+
+            <!-- Klein Moretti (The Fool) -->
+            <a href="#" class="hotspot" style="left: 50%; top: 15.5%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Klein Moretti</span>
+            </a>
+
+            <!-- Alger Wilson (The Hanged Man) -->
+            <a href="#" class="hotspot" style="left: 25.5%; top: 24.5%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Alger Wilson</span>
+            </a>
+
+            <!-- Derrick Berg (The Sun) -->
+            <a href="#" class="hotspot" style="left: 16%; top: 29.5%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Derrick Berg</span>
+            </a>
+
+            <!-- Leonard Mitchell (The Star) -->
+            <a href="#" class="hotspot" style="left: 12.5%; top: 41.2%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Leonard Mitchell</span>
+            </a>
+
+            <!-- Emlyn White (The Moon) -->
+            <a href="#" class="hotspot" style="left: 24.8%; top: 53.5%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Emlyn White</span>
+            </a>
+
+            <!-- Audrey Hall (Justice) -->
+            <a href="#" class="hotspot left-expand" style="left: 79.5%; top: 26.8%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Audrey Hall</span>
+            </a>
+
+            <!-- Fors Wall (The Magician) -->
+            <a href="#" class="hotspot left-expand" style="left: 70.5%; top: 36.2%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Fors Wall</span>
+            </a>
+
+            <!-- Cattleya (The Hermit) -->
+            <a href="#" class="hotspot left-expand" style="left: 86.2%; top: 43.2%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Cattleya</span>
+            </a>
+
+            <!-- Xio Derecha (Judgement) -->
+            <a href="#" class="hotspot left-expand" style="left: 79.8%; top: 54.5%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">Xio Derecha</span>
+            </a>
+
+            <!-- The World -->
+            <a href="#" class="hotspot" style="left: 48.5%; top: 71.8%;">
+                <span class="square"></span>
+                <span class="arrow-badge">
+                    <svg viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+                </span>
+                <span class="name-label">The World</span>
+            </a>
+        </div>
+        <span class="tarot-side-title">Club</span>
+    </section>
+
+    <!-- Section 04: Pathways 3D Parallax Gallery (mwg_effect130) -->
+    <section class="pathways-section" id="pathways">
+        <h2 class="pathways-title">Pathways</h2>
+        <div class="mwg_effect130">
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/0jo5j9hl0uth1.jpeg" alt="Seer Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/Amon%20Lotm.jpg" alt="Marauder Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/Fors%20wall.jpg" alt="Apprentice Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/2a889c40d9e1f34e819613152759f450.jpg" alt="Fool Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/AMON%202.jpg" alt="Error Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/Fors%20Wall%202.jpg" alt="Door Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/12.jpeg" alt="Spectator Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/amon%203.jpg" alt="Amon"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/Fors%20Wall%20%26%20Gehrman%20Sparrow.jpg" alt="Gehrman Sparrow"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/8exprn3dbzrg1.png" alt="Sleepless Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/Amon%20the%20Blasphmer%202.jpg" alt="Blasphemer"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/fors.jpg" alt="Magician"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/6tdspi8myssb1.jpg" alt="Star Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/coi-6-mogscaling-time-who-mogs-v0-z419o6p6ywch1.jpg" alt="Circle of Inevitability"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/meta/fors.jpg" alt="Hermit Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/meta/forss.jpg" alt="Moon Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/0jo5j9hl0uth1.jpeg" alt="Sun Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/Amon%20Lotm.jpg" alt="Tyrant Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/Fors%20wall.jpg" alt="Hanged Man Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/hero/2a889c40d9e1f34e819613152759f450.jpg" alt="Visionary Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/amon/AMON%202.jpg" alt="Death Pathway"/>
+                </div>
+            </div>
+            <div class="item">
+                <div class="media">
+                    <img src="./images/fors/Fors%20Wall%202.jpg" alt="Twilight Giant Pathway"/>
+                </div>
+            </div>
+        </div>
+    </section>
 </body>
 </html>

@@ -9,7 +9,7 @@ html, body {
     background: #0a0a0a;
     color: #f5f4ef;
     font-family: 'Sometype Mono', monospace;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -119,10 +119,10 @@ html, body {
     display: block;
 }
 
-/* Scrollable sticky video hero */
+/* Video is one screen tall, so Section 02 sits directly under the hero. */
 .scroll-track {
     position: relative;
-    height: 280vh;
+    height: 100vh;
 }
 
 .sticky-hero {
@@ -219,8 +219,8 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 50;
-    width: min(620px, calc(100vw - 340px));
-    min-width: 340px;
+    width: min(520px, calc(100vw - 560px));
+    min-width: 280px;
 }
 
 .top-bar {
@@ -562,5 +562,700 @@ html, body {
         top: 86px;
         right: 16px;
         width: 210px;
+    }
+}
+
+/* Section 02: Sticky wrapper so Loopsii card slides cleanly over Story */
+.story-track {
+    position: relative;
+    z-index: 20;
+    height: 180vh;
+}
+
+.adhoc-section {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background: #eae7e0;
+    color: #1c1b19;
+    padding: 28px clamp(20px, 3vw, 40px) 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.adhoc-banner {
+    width: 100%;
+    background: #92b2c4;
+    border-radius: 6px;
+    padding: 16px clamp(16px, 2.5vw, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.adhoc-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.adhoc-badge-icon {
+    width: 44px;
+    height: 48px;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.45);
+    user-select: none;
+}
+
+.adhoc-banner-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #1a1c1e;
+}
+
+.adhoc-form {
+    flex: 1;
+    max-width: 680px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.adhoc-input {
+    flex: 1;
+    min-width: 180px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 4px;
+    border: none;
+    background: #eae7e0;
+    color: #1c1b19;
+    font-family: 'Sometype Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    outline: none;
+}
+
+.adhoc-input::placeholder {
+    color: #8b8882;
+}
+
+.adhoc-submit-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.adhoc-btn {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 4px;
+    border: none;
+    background: #5b6e78;
+    color: #eae7e0;
+    font-family: 'Sometype Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.adhoc-btn:hover {
+    background: #465760;
+}
+
+.adhoc-btn-arrow {
+    width: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.adhoc-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: clamp(72px, 12vh, 140px) auto clamp(64px, 10vh, 120px);
+    padding: 0 clamp(0px, 6vw, 80px);
+}
+
+.adhoc-eyebrow {
+    margin-left: 58px;
+    margin-bottom: 18px;
+    font-family: 'Sometype Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1c1b19;
+}
+
+.adhoc-headline-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.adhoc-num {
+    width: 38px;
+    height: 38px;
+    margin-top: 8px;
+    border-radius: 999px;
+    border: 1.5px solid #1c1b19;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sometype Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c1b19;
+    flex-shrink: 0;
+}
+
+.adhoc-headline {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(38px, 6.2vw, 84px);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: #1c1b19;
+}
+
+.adhoc-copy {
+    margin-top: clamp(36px, 6vh, 64px);
+    margin-left: clamp(58px, 18vw, 240px);
+    max-width: 420px;
+    font-family: 'Sometype Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #1c1b19;
+}
+
+.adhoc-watermarks {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(28, 27, 25, 0.14);
+    user-select: none;
+    pointer-events: none;
+}
+
+@media (max-width: 780px) {
+    .adhoc-eyebrow {
+        margin-left: 0;
+    }
+
+    .adhoc-headline-row {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .adhoc-copy {
+        margin-left: 0;
+    }
+}
+
+/* Section 03: The Tarot Club vertical altar */
+.tarot-club-section {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 80px);
+    padding: 2vh 4vw;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.tarot-side-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(18px, 2.2vw, 32px);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #000000;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.tarot-altar {
+    position: relative;
+    height: 94vh;
+    max-width: 60vw;
+    line-height: 0;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+}
+
+.tarot-altar img {
+    height: 100%;
+    width: auto;
+    max-width: 60vw;
+    display: block;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.tarot-club-section .hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tarot-club-section .hotspot.left-expand {
+    flex-direction: row-reverse;
+}
+
+.tarot-club-section .square {
+    width: 11px;
+    height: 11px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    flex-shrink: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-club-section .arrow-badge {
+    width: 22px;
+    height: 22px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    flex-shrink: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-club-section .hotspot.left-expand .arrow-badge {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.tarot-club-section .arrow-badge svg {
+    width: 13px;
+    height: 13px;
+    stroke: #000000;
+    stroke-width: 2.1;
+    fill: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-club-section .name-label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    height: 22px;
+    line-height: 20px;
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0;
+    border: 1px solid transparent;
+    border-left: none;
+    transition:
+        max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        padding 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-club-section .hotspot.left-expand .name-label {
+    border-left: 1px solid transparent;
+    border-right: none;
+}
+
+.tarot-club-section .hotspot:hover {
+    z-index: 30;
+}
+
+.tarot-club-section .hotspot:hover .square {
+    transform: scale(1.2) rotate(45deg);
+}
+
+.tarot-club-section .hotspot:hover .arrow-badge svg {
+    transform: rotate(45deg);
+}
+
+.tarot-club-section .hotspot:hover .name-label {
+    max-width: 220px;
+    opacity: 1;
+    padding: 0 11px;
+    border-color: #000000;
+}
+
+.tarot-altar:has(.hotspot:hover) .hotspot:not(:hover) {
+    opacity: 0.42;
+    transition: opacity 0.25s ease;
+}
+
+/* Section 03A: Loopsii-style scroll-scrubbed slide-in, split & transition into Tarot Club */
+.loopsii-track {
+    position: relative;
+    z-index: 35;
+    width: 100%;
+    height: 340vh;
+    margin-top: -100vh;
+    pointer-events: none;
+}
+
+.loopsii-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.loopsii-exit-bg {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.loopsii-card {
+    --intro: 0;
+    --leave: 0;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: #0c0c0c;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(calc(0.9 + 0.1 * var(--intro) - 0.1 * var(--leave)));
+    clip-path: inset(0 round calc(20px * (1 - var(--intro) + var(--leave))));
+    will-change: transform, clip-path;
+}
+
+.loopsii-bg-photo {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: cover;
+    filter: blur(46px) brightness(0.42) contrast(1.1);
+    pointer-events: none;
+}
+
+.loopsii-bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(35, 34, 32, 0.25) 0%, rgba(10, 10, 10, 0.78) 100%);
+    pointer-events: none;
+}
+
+.loopsii-title-wrapper {
+    position: relative;
+    z-index: 2;
+    width: min(1140px, 88vw);
+    height: min(540px, 64vh);
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f0f0f0;
+}
+
+/* Hairline reticle & corner dots */
+.loopsii-reticle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.reticle-line {
+    position: absolute;
+    background: rgba(240, 240, 240, 0.14);
+}
+
+.reticle-line.top {
+    top: 0;
+    left: -50vw;
+    right: -50vw;
+    height: 1px;
+}
+
+.reticle-line.bottom {
+    bottom: 0;
+    left: -50vw;
+    right: -50vw;
+    height: 1px;
+}
+
+.reticle-line.left {
+    left: 0;
+    top: -100vh;
+    bottom: -100vh;
+    width: 1px;
+}
+
+.reticle-line.right {
+    right: 0;
+    top: -100vh;
+    bottom: -100vh;
+    width: 1px;
+}
+
+.reticle-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #f0f0f0;
+}
+
+.reticle-dot.tl { top: -3px; left: -3px; }
+.reticle-dot.tr { top: -3px; right: -3px; }
+.reticle-dot.bl { bottom: -3px; left: -3px; }
+.reticle-dot.br { bottom: -3px; right: -3px; }
+
+.loopsii-h2 {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(26px, 3.4vw, 52px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: #f0f0f0;
+    max-width: 380px;
+    will-change: transform;
+}
+
+.loopsii-left {
+    top: 32px;
+    left: 36px;
+    text-align: left;
+}
+
+.loopsii-right {
+    bottom: 32px;
+    right: 36px;
+    text-align: right;
+}
+
+.loopsii-center {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loopsii-parens {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    pointer-events: none;
+}
+
+.loopsii-paren {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(34px, 4.2vw, 62px);
+    font-weight: 400;
+    line-height: 1;
+    color: #f0f0f0;
+    user-select: none;
+    will-change: transform;
+}
+
+.loopsii-tags {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: 480px;
+}
+
+.loopsii-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #f0f0f0;
+    color: #0b0b0b;
+    border: 1px solid #000000;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+    will-change: transform, opacity;
+    transition: background 0.18s ease;
+}
+
+.loopsii-pill:hover {
+    background: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .loopsii-title-wrapper {
+        width: 92vw;
+        height: 70vh;
+        padding: 20px;
+    }
+
+    .loopsii-h2 {
+        font-size: 26px;
+        max-width: 260px;
+    }
+
+    .loopsii-left { top: 20px; left: 20px; }
+    .loopsii-right { bottom: 20px; right: 20px; }
+
+    .loopsii-tags {
+        max-width: 90vw;
+        gap: 6px;
+    }
+
+    .loopsii-pill {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 12.5px;
+    }
+}
+
+/* Section 04: Pathways 3D Parallax Gallery (mwg_effect130) */
+.pathways-section {
+    background: #000000;
+    color: #ffffff;
+    padding: clamp(64px, 10vw, 140px) clamp(20px, 5vw, 64px);
+    overflow: hidden;
+}
+
+.pathways-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 clamp(40px, 6vw, 84px);
+    color: #ffffff;
+    text-align: center;
+}
+
+.mwg_effect130 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(40px, 6vw, 90px) clamp(28px, 4vw, 60px);
+    max-width: 1280px;
+    margin: 0 auto;
+    perspective: 1000px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+}
+
+.mwg_effect130 .item {
+    width: 76%;
+    justify-self: center;
+    align-self: center;
+    will-change: transform;
+    transform-style: preserve-3d;
+}
+
+.mwg_effect130 .item:nth-child(4n + 1) { width: 72%; justify-self: start; align-self: start; }
+.mwg_effect130 .item:nth-child(4n + 2) { width: 66%; justify-self: center; align-self: end; }
+.mwg_effect130 .item:nth-child(4n + 3) { width: 82%; justify-self: end; align-self: center; }
+.mwg_effect130 .item:nth-child(4n + 4) { width: 70%; justify-self: center; align-self: start; }
+
+.mwg_effect130 .media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #0a0a0a;
+}
+
+.mwg_effect130 .item:nth-child(3n + 1) .media { aspect-ratio: 3 / 4; }
+.mwg_effect130 .item:nth-child(3n + 2) .media { aspect-ratio: 1 / 1; }
+.mwg_effect130 .item:nth-child(5n + 3) .media { aspect-ratio: 4 / 3; }
+
+.mwg_effect130 .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.18);
+    will-change: transform;
+}
+
+@media (max-width: 900px) {
+    .mwg_effect130 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mwg_effect130 .item:nth-child(n) {
+        margin-top: 0;
+    }
+
+    .mwg_effect130 .item:nth-child(2n) {
+        margin-top: 22%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mwg_effect130 .item,
+    .mwg_effect130 .media img {
+        transform: none !important;
     }
 }

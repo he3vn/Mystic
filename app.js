@@ -264,3 +264,138 @@ window.addEventListener('scroll', () => {
     cardAntag.classList.toggle('revealed', progress > 0.2);
     cardWhy.classList.toggle('revealed', progress > 0.48);
 }, { passive: true });
+
+// 9. Loopsii-style scroll-scrubbed slide-in, split & exit transition into Tarot Club
+const tarotIntro = document.getElementById('tarot-intro');
+const loopsiiCard = document.getElementById('loopsiiCard');
+const loopsiiExitBg = document.getElementById('loopsiiExitBg');
+const loopsiiLeft = document.getElementById('loopsiiLeft');
+const loopsiiRight = document.getElementById('loopsiiRight');
+const loopsiiPills = Array.from(document.querySelectorAll('.loopsii-pill'));
+const parenL = document.querySelector('.loopsii-paren-l');
+const parenR = document.querySelector('.loopsii-paren-r');
+
+function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+}
+
+function updateLoopsiiScroll() {
+    if (!tarotIntro || !loopsiiCard) return;
+    const rect = tarotIntro.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const trackH = tarotIntro.offsetHeight;
+
+    // 1) --intro: 0 -> 1 as card slides up into viewport (rect.top: vh -> 0)
+    const intro = clamp01((vh - rect.top) / vh);
+
+    // 2) --leave: 0 -> 1 as card exits into #tarot-club (rect.bottom: vh -> 0)
+    const leave = clamp01((vh - rect.bottom) / vh);
+
+    loopsiiCard.style.setProperty('--intro', intro.toFixed(4));
+    loopsiiCard.style.setProperty('--leave', leave.toFixed(4));
+
+    // Reveal white backdrop behind shrinking card on exit so it transitions seamlessly into #tarot-club
+    loopsiiExitBg.style.opacity = leave > 0 ? '1' : '0';
+
+    // 3) Pinned split progress: 0 -> 1 while pinned between intro=1 and leave=0
+    const pinDistance = Math.max(1, trackH - 2 * vh);
+    const pinProgress = clamp01(-rect.top / pinDistance);
+
+    // Phase A (0 -> 0.35): headings & parentheses move outward first so they never collide with pills
+    const splitP = clamp01(pinProgress / 0.38);
+    const splitEase = 1 - Math.pow(1 - splitP, 3);
+
+    // Headings start pulled inward near the center, then slide outward to corners
+    const isMobile = window.innerWidth <= 900;
+    const inX = isMobile ? 0 : Math.min(130, window.innerWidth * 0.1);
+    const inY = isMobile ? 40 : Math.min(95, vh * 0.095);
+    loopsiiLeft.style.transform = `translate3d(${(1 - splitEase) * inX}px, ${(1 - splitEase) * inY}px, 0)`;
+    loopsiiRight.style.transform = `translate3d(${-(1 - splitEase) * inX}px, ${-(1 - splitEase) * inY}px, 0)`;
+
+    // Parentheses start closed together at (0,0) and expand diagonally outward
+    const parenX = isMobile ? 125 : Math.min(255, window.innerWidth * 0.21);
+    const parenY = isMobile ? 95 : 105;
+    parenL.style.transform = `translate3d(${-splitEase * parenX}px, ${-splitEase * parenY}px, 0)`;
+    parenR.style.transform = `translate3d(${splitEase * parenX}px, ${splitEase * parenY}px, 0)`;
+
+    // Phase B (0.24 -> 0.90): staggered pill reveal with subtle overshoot after headings clear the center
+    loopsiiPills.forEach((pill, i) => {
+        const start = 0.24 + (i / loopsiiPills.length) * 0.56;
+        const local = clamp01((pinProgress - start) / 0.16);
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        const overshoot = local === 0 ? 0 : local === 1 ? 1 : 1 + c3 * Math.pow(local - 1, 3) + c1 * Math.pow(local - 1, 2);
+        const scale = 0.84 + overshoot * 0.16;
+        const ty = (1 - overshoot) * 14;
+        pill.style.opacity = String(clamp01(local * 1.35));
+        pill.style.transform = `translate3d(0, ${ty}px, 0) scale(${scale})`;
+    });
+}
+
+window.addEventListener('scroll', updateLoopsiiScroll, { passive: true });
+window.addEventListener('resize', updateLoopsiiScroll, { passive: true });
+updateLoopsiiScroll();
+
+// Section 04: Pathways 3D Parallax Gallery (mwg_effect130) using GSAP ScrollTrigger
+const mwgGallery = document.querySelector('.mwg_effect130');
+const mwgItems = mwgGallery ? Array.from(mwgGallery.querySelectorAll('.item')) : [];
+const mwgReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (mwgGallery && mwgItems.length && !mwgReducedMotion.matches && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Vanishing point drifts down the gallery as the user scrolls
+    gsap.fromTo(
+        mwgGallery,
+        { perspectiveOrigin: '50% 0%' },
+        {
+            perspectiveOrigin: '50% 100%',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: mwgGallery,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+            }
+        }
+    );
+
+    mwgItems.forEach((item, index) => {
+        const zBias = ((index % 3) - 1) * 35;
+
+        gsap.fromTo(
+            item,
+            { z: -90 + zBias, rotationX: -6 },
+            {
+                z: 40 + zBias,
+                rotationX: 6,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            }
+        );
+
+        const img = item.querySelector('.media img');
+        if (img) {
+            gsap.fromTo(
+                img,
+                { yPercent: -12, scale: 1.24 },
+                {
+                    yPercent: 12,
+                    scale: 1.24,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                }
+            );
+        }
+    });
+}

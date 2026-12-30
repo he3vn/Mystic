@@ -1,0 +1,5 @@
+.agents/
+.cursor/
+.vscode/
+.DS_Store
+skills-lock.json
