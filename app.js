@@ -1,5 +1,8 @@
-// 1. Preloader: auto-rotating tutorial124 3D thumbnail wheel ending on images/hero/12.jpeg
+// 1. Preloader: disabled for now
 const preloader = document.getElementById('preloader');
+if (preloader) preloader.remove();
+
+if (false) {
 const mwgPreview = document.getElementById('mwgPreview');
 const mwgWheel = document.getElementById('mwgWheel');
 const mwgRing = document.getElementById('mwgRing');
@@ -35,6 +38,7 @@ const pInterval = setInterval(() => {
         }, 1050);
     }
 }, 420);
+}
 
 // 2. Seamless zero-flash dual-video crossfade loop
 const FADE_SEC = 1.5;

@@ -586,6 +586,11 @@ html, body {
     overflow: hidden;
 }
 
+.story-image {
+    position: relative;
+    top: -250px;
+}
+
 .adhoc-banner {
     width: 100%;
     background: #92b2c4;
