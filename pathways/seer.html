@@ -147,44 +147,13 @@
         .glance-item:nth-child(3) { background: #ffd2b6; }
         .glance-item:nth-child(4) { background: #ef00a1; }
 
-        .pathway-notes {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 24px;
-            align-items: start;
-        }
         @media (max-width: 600px) {
-            .pathway-notes { grid-template-columns: 1fr; gap: 24px; }
-            .pathway-notes div:first-child { font-size: 28px !important; }
-        }
-            .pathway-hero {
-                min-height: 420px;
-                padding: 92px 16px 112px;
-                border-radius: 0 0 62px 62px;
-            }
-            .pathway-hero::before {
-                width: 280px;
-                height: 130px;
-                left: -110px;
-                bottom: 60px;
-            }
-            .pathway-hero::after {
-                width: 300px;
-                height: 145px;
-                right: -150px;
-                bottom: 35px;
-            }
+            .pathway-hero { min-height: 420px; padding: 92px 16px 112px; border-radius: 0 0 62px 62px; }
+            .pathway-hero::before { width: 280px; height: 130px; left: -110px; bottom: 60px; }
+            .pathway-hero::after { width: 300px; height: 145px; right: -150px; bottom: 35px; }
             .eyebrow { margin-bottom: 13px; }
             .character-link { margin-top: 22px; }
-            .pathway-image {
-                width: 190px;
-                max-height: 330px;
-                margin-top: -78px;
-                border-radius: 9px;
-            }
+            .pathway-image { width: 190px; max-height: 330px; margin-top: -78px; border-radius: 9px; }
             .glance { padding: 38px 0 52px; }
             .glance-title { margin-left: 2px; }
             .glance-items { grid-template-columns: repeat(2, max-content); justify-content: center; gap: 9px; }
@@ -217,10 +186,22 @@
                 <span class="glance-item">Curiousityy</span>
             </div>
         </section>
-        <section class="pathway-notes">
-            <div style="font-family:Champ;text-align:center;font-size:35px">The seer pathway is all about nurturing yourself and being curious. One who calls himself a seer must fear the unknown and be patient.</div>
-            <div style="font-family:Degular,Arial,sans-serif;font-size:22px;font-weight:500;line-height:1.45">In LOTM, the Seer pathway starts at Sequence 9. Klein advances through its sequences and eventually reaches Sequence 0, The Fool.</div>
+        <section class="pathaway-text1">
+            <div style="font-family:Champ;text-align:center;font-size:35px">The seer pathaway is all about nurturing</div>
+            <div style="font-family:Champ;text-align:center;font-size:35px">yourself and being curious.</div>
+            <div style="font-family:Champ;text-align: center;font-size:35px">One who calls himself a seer must fear the</div>
+            <div style="font-family:Champ;text-align:center;font-size:35px;">unknown and be patient.</div>
         </section>
+        <br>
+        <section id="pathway-text-columns" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:32px auto;padding:0 24px">
+            <div style="font-family:Degular,Arial,sans-serif;text-align:left;font-size:22px;font-weight:500;line-height:1.45">In Lotm,the seer pathway is one starting <br> with Sequence 9 Seer as we observe<br>with Klein in episode 1. Then in vol2,<br>He rises up to Sequence2 Clown,<br>then Sequence3 Magician and so on,<br> and finally reaching  in book 2,<br>Sequence 0 The Fool.</div>
+            <div style="font-family:Degular,Arial,sans-serif;text-align:left;font-size:22px;font-weight:500;line-height:1.45">The pathway is rooted with the Antigonus and Zaratul families and also the Secret Order,chasing its mysterious power even if it could cost their mentality/health.It is neighbors to the Door pathway and the Error pathway and they are all bound to the Sefirah Castle,the mysterious space above the gray fog.</div>
+        </section>
+        <style>
+            @media (max-width:700px) {
+                #pathway-text-columns { grid-template-columns:1fr !important; gap:24px !important; }
+            }
+        </style>
     </main>
 </body>
 </html>
