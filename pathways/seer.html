@@ -7,54 +7,220 @@
     <style>
         @font-face {
             font-family: "Champ";
-            src: url("/fonts/champ-extrabold.woff") format("woff");
-            font-weight: 300;
-            font-style: normal;
+            src: url("../fonts/champ-extrabold.woff") format("woff");
+            font-weight: 800;
             font-display: swap;
         }
         @font-face {
             font-family: "Degular";
-            src: url("/fonts/degular-medium.woff2") format("woff2");
-            font-weight: 300;
-            font-style: normal;
+            src: url("../fonts/degular-medium.woff2") format("woff2");
+            font-weight: 500;
             font-display: swap;
         }
-        .custom-rounded-btn {
-            border-radius: 20px;
-            padding: 12px 28px;
-            background-color: #800080;
-            color: white;
-            display: flex;
-            width: fit-content;
-            margin: 0 auto;
-            justify-content: center; 
+        @font-face {
+            font-family: "Degular";
+            src: url("../fonts/degular-bold.woff2") format("woff2");
+            font-weight: 700;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Hand";
+            src: url("../fonts/hello-organichand.woff2") format("woff2");
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: #17120d;
+            background: #fff;
+            font-family: "Degular", Arial, sans-serif;
+        }
+        .pathway-hero {
+            min-height: 610px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            padding: 100px 24px 150px;
+            text-align: center;
+            background: #ffdda7;
+            border-radius: 0 0 120px 120px;
+        }
+        .pathway-hero::before,
+        .pathway-hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            background: #f9a220;
+            opacity: .48;
+            pointer-events: none;
+        }
+        .pathway-hero::before {
+            width: 440px;
+            height: 190px;
+            left: -80px;
+            bottom: 110px;
+            border-radius: 48% 52% 38% 62% / 58% 42% 58% 42%;
+            transform: rotate(-12deg);
+        }
+        .pathway-hero::after {
+            width: 520px;
+            height: 230px;
+            right: -130px;
+            bottom: 60px;
+            border-radius: 62% 38% 53% 47% / 41% 56% 44% 59%;
+            transform: rotate(12deg);
+        }
+        .hero-copy { width: min(100%, 1050px); }
+        .eyebrow {
+            margin: 0 0 16px;
+            font-size: clamp(17px, 2vw, 22px);
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+        h1 {
+            margin: 0;
+            font: 800 clamp(48px, 9vw, 112px)/.98 "Champ", "Degular", sans-serif;
+            letter-spacing: -.025em;
+            word-spacing: .07em;
+        }
+        .character-link {
+            display: inline-flex;
             align-items: center;
-            font-family: Degular;
-            border-color:#800080;
+            justify-content: center;
+            min-height: 46px;
+            margin-top: 28px;
+            padding: 10px 23px;
+            border: 0;
+            border-radius: 999px;
+            color: #fff;
+            background: #39288e;
+            font: 700 18px "Degular", Arial, sans-serif;
+            text-decoration: none;
+            transition: transform .2s ease, background-color .2s ease;
+        }
+        .character-link:hover { transform: translateY(-2px); background: #2d206f; }
+        .character-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; } 
+        .pathway-image {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: clamp(205px, 24vw, 310px);
+            max-height: 480px;
+            object-fit: cover;
+            margin: -112px auto 0;
+            border-radius: 12px;
+            box-shadow: 0 18px 42px rgb(23 18 13 / 20%);
+        }
+        .glance {
+            width: min(calc(100% - 40px), 960px);
+            margin: 0 auto;
+            padding: 48px 0 68px;
+        }
+        .glance-title {
+            margin: 0 0 18px 8px;
+            color: #39288e;
+            font: 400 clamp(23px, 3vw, 30px)/1.1 "Hand", cursive;
+        }
+        .glance-items {
+            display: grid;
+            grid-template-columns: repeat(3, max-content);
+            justify-content: center;
+            gap: 13px;
+        }
+        .glance-item:nth-child(4) { grid-column: 2; }
+        .glance-item {
+            display: inline-flex;
+            align-items: center;
+            min-height: 45px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: clamp(16px, 2vw, 19px);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .glance-item:nth-child(1) { background: #f9a220; }
+        .glance-item:nth-child(2) { background: #7af0f2; }
+        .glance-item:nth-child(3) { background: #ffd2b6; }
+        .glance-item:nth-child(4) { background: #ef00a1; }
+
+        .pathway-notes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 24px;
+            align-items: start;
+        }
+        @media (max-width: 600px) {
+            .pathway-notes { grid-template-columns: 1fr; gap: 24px; }
+            .pathway-notes div:first-child { font-size: 28px !important; }
+        }
+            .pathway-hero {
+                min-height: 420px;
+                padding: 92px 16px 112px;
+                border-radius: 0 0 62px 62px;
+            }
+            .pathway-hero::before {
+                width: 280px;
+                height: 130px;
+                left: -110px;
+                bottom: 60px;
+            }
+            .pathway-hero::after {
+                width: 300px;
+                height: 145px;
+                right: -150px;
+                bottom: 35px;
+            }
+            .eyebrow { margin-bottom: 13px; }
+            .character-link { margin-top: 22px; }
+            .pathway-image {
+                width: 190px;
+                max-height: 330px;
+                margin-top: -78px;
+                border-radius: 9px;
+            }
+            .glance { padding: 38px 0 52px; }
+            .glance-title { margin-left: 2px; }
+            .glance-items { grid-template-columns: repeat(2, max-content); justify-content: center; gap: 9px; }
+            .glance-item:nth-child(4) { grid-column: 1 / -1; justify-self: center; }
+            .glance-item { padding: 9px 13px; }
         }
     </style>
 </head>
 <body>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <div style="text-align: center;font-family:Degular;">Path of the Fool</div>
-    <br>
-    <div style="text-align: center;font-family:Champ;font-size: 40px;">Seer Pathway</div>
-    <br>
-    <button class="custom-rounded-btn" type="button">
-        Klein Moretti
-    </button>
-    <br>
-    <div style="font-family:Champ;font-size:23px;text-align: center;"> This is the pathway of the Seer  mainly used by Klein Moretti.<br> It is not really combat based and instead based on strengthening your spirtuality. </div>
+    <main>
+        <section class="pathway-hero" id="pathway">
+            <div class="hero-copy">
+                <p class="eyebrow">Path of the Fool</p>
+                <h1 id="pathway-title">Seer Pathway</h1>
+                <a class="character-link" href="#klein">Klein Moretti</a>
+            </div>
+        </section>
+        <img
+            id="klein"
+            class="pathway-image"
+            src="../images/klein/THE%20SEEN%20PATHWAY.jpg"
+            alt="Seer pathway artwork"
+        >
+        <section class="glance" id="glance">
+            <h2 class="glance-title" id="glance-heading">At a glance</h2>
+            <div class="glance-items">
+                <span class="glance-item">🔮 Spirituality</span>
+                <span class="glance-item">🃏 The Fool</span>
+                <span class="glance-item">Focused</span>
+                <span class="glance-item">Curiousityy</span>
+            </div>
+        </section>
+        <section class="pathway-notes">
+            <div style="font-family:Champ;text-align:center;font-size:35px">The seer pathway is all about nurturing yourself and being curious. One who calls himself a seer must fear the unknown and be patient.</div>
+            <div style="font-family:Degular,Arial,sans-serif;font-size:22px;font-weight:500;line-height:1.45">In LOTM, the Seer pathway starts at Sequence 9. Klein advances through its sequences and eventually reaches Sequence 0, The Fool.</div>
+        </section>
+    </main>
 </body>
 </html>
