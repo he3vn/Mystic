@@ -30,6 +30,7 @@ if (similarTrack && prevButton && nextButton) {
     window.addEventListener("resize", updateSliderButtons);
     updateSliderButtons();
 
+    let isDragging = false;
     let dragStart = 0;
     let scrollStart = 0;
     let didDrag = false;
@@ -38,25 +39,35 @@ if (similarTrack && prevButton && nextButton) {
         if (event.pointerType !== "mouse" || event.button !== 0) {
             return;
         }
+        if (event.target.closest("a, button")) {
+            return;
+        }
+        isDragging = true;
         dragStart = event.clientX;
         scrollStart = similarTrack.scrollLeft;
         didDrag = false;
-        similarTrack.classList.add("is-dragging");
-        similarTrack.setPointerCapture(event.pointerId);
     });
 
     similarTrack.addEventListener("pointermove", (event) => {
-        if (!similarTrack.hasPointerCapture(event.pointerId)) {
+        if (!isDragging) {
             return;
         }
         const distance = event.clientX - dragStart;
-        if (Math.abs(distance) > 4) {
-            didDrag = true;
+        if (Math.abs(distance) > 5) {
+            if (!didDrag) {
+                didDrag = true;
+                similarTrack.classList.add("is-dragging");
+                similarTrack.setPointerCapture(event.pointerId);
+            }
+            similarTrack.scrollLeft = scrollStart - distance;
         }
-        similarTrack.scrollLeft = scrollStart - distance;
     });
 
     function stopDragging(event) {
+        if (!isDragging) {
+            return;
+        }
+        isDragging = false;
         if (similarTrack.hasPointerCapture(event.pointerId)) {
             similarTrack.releasePointerCapture(event.pointerId);
         }
