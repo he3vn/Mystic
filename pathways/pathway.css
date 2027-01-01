@@ -31,14 +31,24 @@
     --text-color: #17120d;
     --hero-bg: #ffdda7;
     --hero-blob-color: #f9a220;
+    --button-bg: #39288e;
+    --button-hover-bg: #2d206f;
+    --button-text: #ffffff;
     --accent-purple: #39288e;
-    --accent-purple-dark: #2d206f;
     --accent-orange: #f9a220;
     --accent-teal: #7af0f2;
     --accent-peach: #ffd2b6;
     --accent-pink: #ef00a1;
+    --glance-one-bg: var(--accent-orange);
+    --glance-two-bg: var(--accent-teal);
+    --glance-three-bg: var(--accent-peach);
+    --glance-four-bg: var(--accent-pink);
+    --quote-bg: var(--accent-orange);
+    --taste-bg: var(--hero-bg);
+    --notes-bg: var(--accent-teal);
     --card-bg-cream: #fffdf8;
-    --button-dark: #090909;
+    --similar-button-bg: #090909;
+    --similar-button-text: #ffffff;
     --font-heading: "Champ", "Degular", sans-serif;
     --font-body: "Degular", Arial, sans-serif;
     --font-hand: "Hand", cursive;
@@ -126,8 +136,8 @@ h1 {
     padding: 10px 23px;
     border: 0;
     border-radius: 999px;
-    color: #ffffff;
-    background: var(--accent-purple);
+    color: var(--button-text);
+    background: var(--button-bg);
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 18px;
@@ -137,7 +147,7 @@ h1 {
 
 .character-link:hover {
     transform: translateY(-2px);
-    background: var(--accent-purple-dark);
+    background: var(--button-hover-bg);
 }
 
 .pathway-image {
@@ -190,19 +200,19 @@ h1 {
 }
 
 .glance-orange {
-    background: var(--accent-orange);
+    background: var(--glance-one-bg);
 }
 
 .glance-teal {
-    background: var(--accent-teal);
+    background: var(--glance-two-bg);
 }
 
 .glance-peach {
-    background: var(--accent-peach);
+    background: var(--glance-three-bg);
 }
 
 .glance-pink {
-    background: var(--accent-pink);
+    background: var(--glance-four-bg);
 }
 
 .pathway-intro,
@@ -241,7 +251,7 @@ h1 {
 .pathway-quote {
     margin: 0;
     padding: 100px 24px;
-    background: var(--accent-orange);
+    background: var(--quote-bg);
     text-align: center;
 }
 
@@ -264,7 +274,7 @@ h1 {
 
 .get-a-taste {
     padding: 110px 24px 125px;
-    background: var(--hero-bg);
+    background: var(--taste-bg);
 }
 
 .get-a-taste h2 {
@@ -312,7 +322,7 @@ h1 {
 .pathway-notes details {
     margin-bottom: 16px;
     border-radius: 22px;
-    background: var(--accent-teal);
+    background: var(--notes-bg);
     overflow: hidden;
 }
 
@@ -360,8 +370,8 @@ h1 {
     height: 48px;
     border: 0;
     border-radius: 50%;
-    background: var(--button-dark);
-    color: #ffffff;
+    background: var(--similar-button-bg);
+    color: var(--similar-button-text);
     font-size: 22px;
     cursor: pointer;
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -479,7 +489,7 @@ h1 {
 .card-ears {
     pointer-events: none;
     position: absolute;
-    bottom: calc(100% - 14px);
+    bottom: calc(100% - 1px);
     left: 50%;
     z-index: 0;
     display: flex;
@@ -491,21 +501,22 @@ h1 {
 .card-ear-right {
     background: var(--card-color);
     transform-origin: bottom center;
+    translate: 0 2px;
     transform: rotate(-45deg) scale(0);
     transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .card-ear-left {
-    width: 4.5em;
-    height: 4.8em;
-    margin-right: -1.4em;
+    width: 4.875em;
+    height: 5em;
+    margin-right: -1.8em;
     border-radius: 18% 82% 20% 80% / 22% 78% 22% 78%;
     transform-origin: bottom right;
 }
 
 .card-ear-right {
-    width: 3em;
-    height: 8.5em;
+    width: 3.25em;
+    height: 9em;
     border-radius: 65% 35% 45% 55% / 85% 20% 80% 15%;
     transform: rotate(-80deg) scale(0);
 }
