@@ -4,272 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seer Pathway</title>
-    <style>
-        @font-face {
-            font-family: "Champ";
-            src: url("../fonts/champ-extrabold.woff") format("woff");
-            font-weight: 800;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Degular";
-            src: url("../fonts/degular-medium.woff2") format("woff2");
-            font-weight: 500;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Degular";
-            src: url("../fonts/degular-bold.woff2") format("woff2");
-            font-weight: 700;
-            font-display: swap;
-        }
-        @font-face {
-            font-family: "Hand";
-            src: url("../fonts/hello-organichand.woff2") format("woff2");
-            font-weight: 400;
-            font-display: swap;
-        }
-
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            color: #17120d;
-            background: #fff;
-            font-family: "Degular", Arial, sans-serif;
-        }
-        .pathway-hero {
-            min-height: 610px;
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            display: grid;
-            place-items: center;
-            padding: 100px 24px 150px;
-            text-align: center;
-            background: #ffdda7;
-            border-radius: 0 0 120px 120px;
-        }
-        .pathway-hero::before,
-        .pathway-hero::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            background: #f9a220;
-            opacity: .48;
-            pointer-events: none;
-        }
-        .pathway-hero::before {
-            width: 440px;
-            height: 190px;
-            left: -80px;
-            bottom: 110px;
-            border-radius: 48% 52% 38% 62% / 58% 42% 58% 42%;
-            transform: rotate(-12deg);
-        }
-        .pathway-hero::after {
-            width: 520px;
-            height: 230px;
-            right: -130px;
-            bottom: 60px;
-            border-radius: 62% 38% 53% 47% / 41% 56% 44% 59%;
-            transform: rotate(12deg);
-        }
-        .hero-copy { width: min(100%, 1050px); }
-        .eyebrow {
-            margin: 0 0 16px;
-            font-size: clamp(17px, 2vw, 22px);
-            font-weight: 700;
-            letter-spacing: .04em;
-        }
-        h1 {
-            margin: 0;
-            font: 800 clamp(48px, 9vw, 112px)/.98 "Champ", "Degular", sans-serif;
-            letter-spacing: -.025em;
-            word-spacing: .07em;
-        }
-        .character-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 46px;
-            margin-top: 28px;
-            padding: 10px 23px;
-            border: 0;
-            border-radius: 999px;
-            color: #fff;
-            background: #39288e;
-            font: 700 18px "Degular", Arial, sans-serif;
-            text-decoration: none;
-            transition: transform .2s ease, background-color .2s ease;
-        }
-        .character-link:hover { transform: translateY(-2px); background: #2d206f; }
-        .character-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; } 
-        .pathway-image {
-            position: relative;
-            z-index: 2;
-            display: block;
-            width: clamp(205px, 24vw, 310px);
-            max-height: 480px;
-            object-fit: cover;
-            margin: -112px auto 0;
-            border-radius: 12px;
-            box-shadow: 0 18px 42px rgb(23 18 13 / 20%);
-        }
-        .glance {
-            width: min(calc(100% - 40px), 960px);
-            margin: 0 auto;
-            padding: 48px 0 68px;
-        }
-        .glance-title {
-            margin: 0 0 18px 8px;
-            color: #39288e;
-            font: 400 clamp(23px, 3vw, 30px)/1.1 "Hand", cursive;
-        }
-        .glance-items {
-            display: grid;
-            grid-template-columns: repeat(3, max-content);
-            justify-content: center;
-            gap: 13px;
-        }
-        .glance-item:nth-child(4) { grid-column: 2; }
-        .glance-item {
-            display: inline-flex;
-            align-items: center;
-            min-height: 45px;
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-size: clamp(16px, 2vw, 19px);
-            font-weight: 700;
-            line-height: 1.1;
-        }
-        .glance-item:nth-child(1) { background: #f9a220; }
-        .glance-item:nth-child(2) { background: #7af0f2; }
-        .glance-item:nth-child(3) { background: #ffd2b6; }
-        .glance-item:nth-child(4) { background: #ef00a1; }
-
-        /* Same editorial rhythm as the book page: one large hook, then two columns. */
-        .pathway-intro, .pathway-overview, .pathway-details {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 45px 24px 0;
-        }
-        .pathway-intro h2 {
-            max-width: 960px;
-            margin: 0 auto 55px;
-            text-align: center;
-            font: 800 clamp(32px, 4vw, 58px)/1.04 "Champ", "Degular", sans-serif;
-            letter-spacing: -.025em;
-        }
-        .pathway-overview {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 70px;
-            padding-bottom: 115px;
-        }
-        .pathway-overview p, .pathway-details p {
-            margin: 0;
-            font-size: 22px;
-            line-height: 1.45;
-        }
-        .pathway-quote {
-            margin: 0;
-            padding: 100px 24px;
-            background: #f9a220;
-            text-align: center;
-        }
-        .pathway-quote h2 {
-            max-width: 900px;
-            margin: 0 auto 38px;
-            font: 800 clamp(45px, 6vw, 84px)/.9 "Champ", sans-serif;
-        }
-        .pathway-quote p {
-            max-width: 900px;
-            margin: auto;
-            font-size: clamp(23px, 3vw, 36px);
-            line-height: 1.25;
-            font-weight: 500;
-        }
-        .get-a-taste {
-            padding: 110px 24px 125px;
-            background: #ffdda7;
-        }
-        .get-a-taste h2 {
-            max-width: 850px;
-            margin: 0 auto 55px;
-            text-align: center;
-            font: 800 clamp(50px, 7vw, 96px)/.92 "Champ", sans-serif;
-            letter-spacing: -.035em;
-        }
-        .pathway-details {
-            max-width: 1100px;
-            margin: auto;
-            padding: clamp(30px, 6vw, 70px);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            background: #fffdf8;
-            box-shadow: 0 15px 40px #51341824;
-            font-size: 21px;
-            line-height: 1.62;
-        }
-        @media (max-width: 760px) {
-            .pathway-intro, .pathway-overview, .pathway-details { padding-right: 22px; padding-left: 22px; }
-            .pathway-intro { padding-top: 35px; }
-            .pathway-intro h2 { margin-bottom: 32px; font-size: 32px; }
-            .pathway-overview { grid-template-columns: 1fr; gap: 24px; padding-bottom: 75px; font-size: 18px; }
-            .pathway-overview p, .pathway-details p { font-size: 18px; }
-            .pathway-quote { padding: 65px 24px; }
-            .pathway-quote h2 { font-size: 48px; }
-            .pathway-quote p { font-size: 22px; }
-            .get-a-taste { padding: 70px 18px 76px; }
-            .get-a-taste h2 { font-size: 53px; margin-bottom: 34px; }
-            .pathway-details { grid-template-columns: 1fr; gap: 28px; padding: 30px 24px; font-size: 17px; line-height: 1.55; }
-        }
-
-        @media (max-width: 600px) {
-            .pathway-hero { min-height: 420px; padding: 92px 16px 112px; border-radius: 0 0 62px 62px; }
-            .pathway-hero::before { width: 280px; height: 130px; left: -110px; bottom: 60px; }
-            .pathway-hero::after { width: 300px; height: 145px; right: -150px; bottom: 35px; }
-            .eyebrow { margin-bottom: 13px; }
-            .character-link { margin-top: 22px; }
-            .pathway-image { width: 190px; max-height: 330px; margin-top: -78px; border-radius: 9px; }
-            .glance { padding: 38px 0 52px; }
-            .glance-title { margin-left: 2px; }
-            .glance-items { grid-template-columns: repeat(2, max-content); justify-content: center; gap: 9px; }
-            .glance-item:nth-child(4) { grid-column: 1 / -1; justify-self: center; }
-            .glance-item { padding: 9px 13px; }
-        }
-    </style>
+    <link rel="stylesheet" href="pathway.css">
 </head>
 <body>
     <main>
-        <section class="pathway-hero" id="pathway">
+        <section class="pathway-hero">
             <div class="hero-copy">
                 <p class="eyebrow">Path of the Fool</p>
-                <h1 id="pathway-title">Seer Pathway</h1>
-                <a class="character-link" href="#klein">Klein Moretti</a>
+                <h1>Seer Pathway</h1>
+                <div class="character-link">Klein Moretti</div>
             </div>
         </section>
+
         <img
-            id="klein"
             class="pathway-image"
             src="../images/klein/THE%20SEEN%20PATHWAY.jpg"
             alt="Seer pathway artwork"
         >
-        <section class="glance" id="glance">
-            <h2 class="glance-title" id="glance-heading">At a glance</h2>
+
+        <section class="glance">
+            <h2 class="glance-title">At a glance</h2>
             <div class="glance-items">
-                <span class="glance-item">🔮 Spirituality</span>
-                <span class="glance-item">🃏 The Fool</span>
-                <span class="glance-item">Focused</span>
-                <span class="glance-item">Curiousityy</span>
+                <span class="glance-item glance-orange">🔮 Spirituality</span>
+                <span class="glance-item glance-teal">🃏 The Fool</span>
+                <span class="glance-item glance-peach">Focused</span>
+                <span class="glance-item glance-pink glance-last">Curiosity</span>
             </div>
         </section>
+
         <section class="pathway-intro">
             <h2>The Seer pathway is about nurturing curiosity. A Seer must face the unknown and learn to be patient.</h2>
         </section>
 
-        <section class="pathway-overview" aria-label="Seer pathway overview">
+        <section class="pathway-overview">
             <p>In <em>Lord of the Mysteries</em>, the pathway begins at Sequence 9: Seer. Klein starts here, then advances to Sequence 8: Clown and Sequence 7: Magician, continuing toward Sequence 0: The Fool.</p>
             <p>The pathway is associated with the Antigonus and Zaratul families and the Secret Order. It neighbors the Door and Error pathways, and all three connect to Sefirah Castle, the mysterious space above the gray fog.</p>
         </section>
@@ -279,13 +46,137 @@
             <p>Each potion grants new powers and asks the Beyonder to act out its role until it is digested. A Seer’s progress depends on understanding that role and acting it out.</p>
         </section>
 
-        <section class="get-a-taste" aria-labelledby="pathway-details-heading">
-            <h2 id="pathway-details-heading">A little more about the pathway</h2>
+        <section class="get-a-taste">
+            <h2>A little more about the pathway</h2>
             <div class="pathway-details">
                 <div>The Seer pathway’s corresponding tarot card is The Fool, one of the 22 Major Arcana. It represents a beginning filled with possibilities. In tarot, the Fool is often treated as the protagonist of a journey through life’s mysteries, a story commonly called “The Fool’s Journey.”</div>
                 <div>At Sequence 0, the Fool’s mythical creature form is made from Worms of Spirit. Each Worm holds a fragment of its owner’s Spirit Body, so harm to one can damage that body. The form is described as a translucent dark cloak, with tentacles reaching into the unknown and a cold, featureless mask beneath it.</div>
             </div>
         </section>
+
+        <section class="pathway-notes">
+            <h2>Pathway notes</h2>
+            <div class="pathway-notes-list">
+                <details>
+                    <summary>Sequence order</summary>
+                    <div>Sequence 9: Seer · Sequence 8: Clown · Sequence 7: Magician · Sequence 6: Faceless · Sequence 5: Marionettist · Sequence 4: Bizarro Sorcerer · Sequence 3: Scholar of Yore · Sequence 2: Miracle Invoker · Sequence 1: Attendant of Mysteries · Sequence 0: The Fool.</div>
+                </details>
+                <details>
+                    <summary>Pathway connections</summary>
+                    <div>The Seer, Marauder, and Apprentice pathways are connected to Sefirah Castle.</div>
+                </details>
+            </div>
+        </section>
+
+        <section class="similar">
+            <h2>Similar titles</h2>
+            <div class="similar-controls">
+                <button class="similar-control" type="button" data-slide="previous" aria-label="Previous pathways">←</button>
+                <button class="similar-control" type="button" data-slide="next" aria-label="Next pathways">→</button>
+            </div>
+            <div class="similar-track">
+                <article class="similar-card card-red">
+                    <div class="card-inner">
+                        <div class="card-ears">
+                            <div class="card-ear-left"></div>
+                            <div class="card-ear-right"></div>
+                        </div>
+                        <div class="card-content">
+                            <a class="card-cover" href="error.html">
+                                <img src="../images/pathways/error.jpg" alt="Error Pathway icon" loading="lazy">
+                            </a>
+                            <div class="card-copy">
+                                <span class="card-tag">Marauder pathway · The Lovers</span>
+                                <div class="card-title">Error Pathway</div>
+                                <div class="card-description">A pathway tied to deception, theft, and strange escapes.</div>
+                                <a class="card-read-link" href="error.html">Read more <span>↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="similar-card card-yellow">
+                    <div class="card-inner">
+                        <div class="card-ears">
+                            <div class="card-ear-left"></div>
+                            <div class="card-ear-right"></div>
+                        </div>
+                        <div class="card-content">
+                            <a class="card-cover" href="door.html">
+                                <img src="../images/pathways/door.jpg" alt="Door Pathway icon" loading="lazy">
+                            </a>
+                            <div class="card-copy">
+                                <span class="card-tag">Apprentice pathway · The Magician</span>
+                                <div class="card-title">Door Pathway</div>
+                                <div class="card-description">A pathway of travel, recording, and opening impossible doors.</div>
+                                <a class="card-read-link" href="door.html">Read more <span>↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="similar-card card-coral">
+                    <div class="card-inner">
+                        <div class="card-ears">
+                            <div class="card-ear-left"></div>
+                            <div class="card-ear-right"></div>
+                        </div>
+                        <div class="card-content">
+                            <a class="card-cover" href="visionary.html">
+                                <img src="../images/pathways/visionary.jpg" alt="Visionary Pathway icon" loading="lazy">
+                            </a>
+                            <div class="card-copy">
+                                <span class="card-tag">Spectator pathway · Justice</span>
+                                <div class="card-title">Visionary Pathway</div>
+                                <div class="card-description">A pathway focused on observation, psychology, and influence.</div>
+                                <a class="card-read-link" href="visionary.html">Read more <span>↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="similar-card card-blue">
+                    <div class="card-inner">
+                        <div class="card-ears">
+                            <div class="card-ear-left"></div>
+                            <div class="card-ear-right"></div>
+                        </div>
+                        <div class="card-content">
+                            <a class="card-cover" href="hermit.html">
+                                <img src="../images/pathways/hermit.jpg" alt="Hermit Pathway icon" loading="lazy">
+                            </a>
+                            <div class="card-copy">
+                                <span class="card-tag">Mystery Pryer · The Hermit</span>
+                                <div class="card-title">Hermit Pathway</div>
+                                <div class="card-description">A pathway that pursues hidden knowledge and occult mysteries.</div>
+                                <a class="card-read-link" href="hermit.html">Read more <span>↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="similar-card card-lilac">
+                    <div class="card-inner">
+                        <div class="card-ears">
+                            <div class="card-ear-left"></div>
+                            <div class="card-ear-right"></div>
+                        </div>
+                        <div class="card-content">
+                            <a class="card-cover" href="wheel-of-fortune.html">
+                                <img src="../images/pathways/wheel-of-fortune.jpg" alt="Wheel of Fortune icon" loading="lazy">
+                            </a>
+                            <div class="card-copy">
+                                <span class="card-tag">Monster pathway · Wheel of Fortune</span>
+                                <div class="card-title">Wheel of Fortune</div>
+                                <div class="card-description">A pathway entwined with luck, fate, and changing fortunes.</div>
+                                <a class="card-read-link" href="wheel-of-fortune.html">Read more <span>↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
+    <script src="pathway.js" defer></script>
 </body>
 </html>
